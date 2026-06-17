@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas — Explorador de Países</title>
+  <meta name="description" content="Explorador de países do mundo consumindo a API pública REST Countries." />
+
+  <!-- Tipografia: fontes distintas (display serifada + sans para corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Botão de alternância de tema (bônus: modo claro/escuro) -->
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+    <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+  </button>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <p class="kicker">Programação Frontend · Trabalho Prático</p>
+      <h1 class="title">Atlas</h1>
+      <p class="subtitle">
+        Um explorador do mundo construído com HTML, CSS e JavaScript puros,
+        consumindo a API pública <strong>REST Countries</strong>.
+      </p>
+    </div>
+    <div class="header-decoration" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <!-- ============ FORMULÁRIO DE CONSULTA ============ -->
+    <section class="controls" aria-labelledby="controls-title">
+      <h2 id="controls-title" class="sr-only">Consultar países</h2>
+      <form id="search-form" class="search-form" novalidate>
+        <div class="field field--grow">
+          <label for="search-input">Buscar por nome</label>
+          <input
+            type="search"
+            id="search-input"
+            name="search"
+            placeholder="Ex.: Brasil, Japan, Portugal…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <label for="region-select">Filtrar por região</label>
+          <select id="region-select" name="region">
+            <option value="">Todas as regiões</option>
+            <option value="africa">África</option>
+            <option value="americas">Américas</option>
+            <option value="asia">Ásia</option>
+            <option value="europe">Europa</option>
+            <option value="oceania">Oceania</option>
+            <option value="antarctic">Antártica</option>
+          </select>
+        </div>
+
+        <div class="field field--actions">
+          <button type="submit" class="btn btn--primary">Buscar</button>
+          <button type="button" id="reset-btn" class="btn btn--ghost">Limpar</button>
+        </div>
+      </form>
+
+      <p id="status-line" class="status-line" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ ÁREA DE RESULTADOS ============ -->
+    <section aria-labelledby="results-title">
+      <h2 id="results-title" class="section-title">Países</h2>
+
+      <!-- Indicador de carregamento (bônus: spinner) -->
+      <div id="loader" class="loader" role="status" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Carregando dados…</span>
+      </div>
+
+      <!-- Mensagens amigáveis de erro / vazio -->
+      <div id="message" class="message" role="alert" hidden></div>
+
+      <!-- Grade de cartões -->
+      <ul id="results" class="grid" aria-live="polite"></ul>
+
+      <!-- Carregar mais (bônus: paginação incremental) -->
+      <div class="load-more-wrap">
+        <button id="load-more" class="btn btn--outline" type="button" hidden>
+          Carregar mais países
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE O PROJETO (justificativa da API) ============ -->
+    <section class="about" id="sobre" aria-labelledby="about-title">
+      <h2 id="about-title" class="section-title">Sobre este projeto</h2>
+      <div class="about__grid">
+        <article>
+          <h3>Por que a REST Countries?</h3>
+          <p>
+            A <a href="https://restcountries.com" target="_blank" rel="noopener">REST Countries</a>
+            foi escolhida por ser totalmente <strong>pública, gratuita e sem necessidade de
+            autenticação</strong> — não exige chave de API nem OAuth. O tema "países" tem
+            aplicação prática evidente (educação, viagens, dados demográficos) e fornece
+            conteúdo visualmente rico, como bandeiras, que valoriza a parte estética do trabalho.
+          </p>
+        </article>
+        <article>
+          <h3>Endpoints utilizados</h3>
+          <p>
+            O carregamento inicial usa
+            <code>GET /v3.1/all?fields=…</code>, que retorna a lista completa de países.
+            A busca por nome usa <code>GET /v3.1/name/{nome}</code> e o filtro por região usa
+            <code>GET /v3.1/region/{regiao}</code>. Cada país traz nome, bandeira, capital,
+            população, região, sub-região, idiomas e moedas.
+          </p>
+        </article>
+        <article>
+          <h3>Limitações encontradas</h3>
+          <p>
+            O endpoint <code>/all</code> passou a <strong>exigir o parâmetro
+            <code>fields</code></strong> (caso contrário retorna erro 400). A API não oferece
+            paginação no servidor — por isso a paginação ("carregar mais") foi implementada no
+            lado do cliente. O CORS é liberado, então as requisições funcionam direto do
+            navegador. Os nomes vêm em inglês, o que é uma limitação para um público lusófono.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ MODAL DE DETALHES ============ -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" type="button" data-close aria-label="Fechar">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>
+      Dados fornecidos por
+      <a href="https://restcountries.com" target="_blank" rel="noopener">REST Countries</a>.
+      Trabalho da disciplina de Programação Frontend.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

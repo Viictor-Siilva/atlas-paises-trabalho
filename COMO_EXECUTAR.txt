@@ -1,0 +1,117 @@
+==============================================================
+ ATLAS - EXPLORADOR DE PAISES
+ Trabalho Pratico - Disciplina de Programacao Frontend
+==============================================================
+
+Aplicacao web que consome a API publica REST Countries e exibe
+informacoes sobre os paises do mundo (bandeira, capital, populacao,
+idiomas, moedas, etc.), permitindo busca por nome e filtro por regiao.
+Desenvolvida exclusivamente com HTML5, CSS3 e JavaScript puros,
+sem uso de frameworks ou bibliotecas externas.
+
+
+--------------------------------------------------------------
+ 1. O QUE CONTEM O PROJETO
+--------------------------------------------------------------
+
+O projeto e composto por 4 arquivos:
+
+  - index.html ... Estrutura e conteudo da pagina (HTML5 semantico:
+                   header, main, section, article, footer). Contem o
+                   cabecalho, o formulario de busca, a area de
+                   resultados, a secao "Sobre este projeto" e a janela
+                   de detalhes (modal).
+
+  - style.css .... Toda a aparencia da pagina (cores, fontes, layout,
+                   animacoes). Usa variaveis CSS, flexbox, grid,
+                   animacoes e suporta tema claro e escuro.
+
+  - script.js .... Toda a logica em JavaScript: busca os dados na API
+                   com fetch/async-await, monta os cartoes na tela,
+                   trata erros, faz a paginacao, abre o modal de
+                   detalhes e alterna o tema claro/escuro.
+
+  - README.md .... Documentacao do projeto com a justificativa da API
+                   escolhida (exigida pelo trabalho).
+
+
+--------------------------------------------------------------
+ 2. FUNCIONALIDADES
+--------------------------------------------------------------
+
+Obrigatorias:
+  - Carregamento inicial automatico da lista de paises ao abrir.
+  - Formulario de consulta (busca por nome + filtro por regiao),
+    com resultado atualizado sem recarregar a pagina.
+  - Tratamento de erros com mensagens amigaveis (nao encontrado,
+    erro de servidor, falha de conexao).
+  - Estilizacao propria (CSS autoral).
+
+Extras (bonus):
+  - Indicador de carregamento (spinner) durante as requisicoes.
+  - Paginacao "Carregar mais paises" (12 por vez).
+  - Modo claro / escuro com botao de alternancia.
+  - Animacoes CSS na exibicao dos resultados.
+  - Janela de detalhes (modal) ao clicar em um pais.
+
+
+--------------------------------------------------------------
+ 3. COMO EXECUTAR
+--------------------------------------------------------------
+
+IMPORTANTE: o projeto precisa de conexao com a internet, pois os
+dados sao buscados em tempo real na API REST Countries.
+
+Antes de tudo: se o projeto estiver compactado (.zip), extraia o
+conteudo. Os 4 arquivos (index.html, style.css, script.js,
+README.md) devem ficar juntos na mesma pasta.
+
+Opcao A - Duplo clique (mais simples):
+  1. De um duplo clique no arquivo "index.html".
+  2. Ele abre no navegador padrao.
+  (Se a pagina abrir mas nao carregar os paises, use a Opcao B.)
+
+Opcao B - VS Code com a extensao Live Server (recomendada):
+  1. Instale a extensao "Live Server" (autor: Ritwick Dey).
+  2. Abra a pasta do projeto no VS Code (File > Open Folder).
+  3. Clique com o botao direito no "index.html".
+  4. Escolha "Open with Live Server".
+  5. O navegador abre sozinho no endereco http://127.0.0.1:5500/...
+
+Opcao C - Servidor local com Python:
+  1. Abra o terminal na pasta do projeto.
+  2. Execute: python -m http.server 8000
+     (ou: python3 -m http.server 8000)
+  3. Acesse no navegador: http://localhost:8000
+
+
+--------------------------------------------------------------
+ 4. COMO USAR A PAGINA
+--------------------------------------------------------------
+
+  - A lista de paises e carregada automaticamente ao abrir.
+  - Para buscar: digite um nome (ex.: brasil) e clique em "Buscar".
+  - Para filtrar: escolha uma regiao no seletor e clique em "Buscar".
+  - Para ver detalhes: clique em qualquer cartao de pais.
+  - Para fechar os detalhes: clique no "x" ou aperte a tecla Esc.
+  - Para ver mais paises: clique em "Carregar mais paises".
+  - Para mudar o tema: clique no botao redondo no canto superior
+    direito (icone de lua/sol).
+  - Para voltar a lista completa: clique em "Limpar".
+
+
+--------------------------------------------------------------
+ 5. API UTILIZADA
+--------------------------------------------------------------
+
+  REST Countries (https://restcountries.com) - versao v3.1
+  Publica, gratuita e sem autenticacao.
+
+  Endpoints utilizados:
+    - GET /v3.1/all?fields=...   -> lista completa (carregamento inicial)
+    - GET /v3.1/name/{nome}      -> busca por nome
+    - GET /v3.1/region/{regiao}  -> filtro por regiao
+
+  A justificativa completa da escolha da API esta no arquivo README.md.
+
+==============================================================
